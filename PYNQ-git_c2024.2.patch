@@ -1,0 +1,43 @@
+diff --git a/sdbuild/Makefile b/sdbuild/Makefile
+index aadf3583..b2d87132 100644
+--- a/sdbuild/Makefile
++++ b/sdbuild/Makefile
+@@ -12,9 +12,9 @@ BOARDS ?= $(ALLBOARDS)
+ UBUNTU_RELEASE := jammy
+ VERSION := 3.0.1
+
+-KERNEL_VERSION := 2022.1
+-LINUX_VERSION := 5.15.19-xilinx-v2022.1
+-QEMU_VERSION := 5.2.0
++KERNEL_VERSION := 2024.2
++LINUX_VERSION := 5.15.36-xilinx-v2022.2
++QEMU_VERSION := 6.2.0
+ SCRIPT_DIR := $(CURDIR)/scripts
+ SHELL := /bin/bash
+
+@@ -433,5 +433,9 @@ clean: $(PACKAGE_CLEAN)
+ 	-rm -rf $(BUILD_ROOT)
+ 	-rm -rf $(IMAGE_ROOT)
+
++list:
++	@LC_ALL=C $(MAKE) -pRrq -f $(firstword $(MAKEFILE_LIST)) : 2>/dev/null | awk -v RS= -F: '/(^|\n)# Files(\n|$$)/,/(^|\n)# Finished Make data base/ {if ($$1 !~ "^[#.]") {print $$1}}' | sort | grep -E -v -e '^[^[:alnum:]]' -e '^$@$$'
++
+ .PHONY: dist bsp boot_files images all clean \
+-	real_all checkenv sdx_sw sysroot nocheck_images
++	real_all checkenv sdx_sw sysroot nocheck_images \
++	list
+diff --git a/sdbuild/scripts/check_env.sh b/sdbuild/scripts/check_env.sh
+index d0a9fdaf..70d72cb4 100755
+--- a/sdbuild/scripts/check_env.sh
++++ b/sdbuild/scripts/check_env.sh
+@@ -4,6 +4,8 @@ if [ $(lsb_release -rs) == "18.04" ]; then
+     rel_deps="libncurses5-dev lib32ncurses5"
+ elif [ $(lsb_release -rs) == "20.04" ]; then
+     rel_deps="libncurses6 lib32ncurses6"
++elif [ $(lsb_release -rs) == "22.04" ]; then
++    rel_deps="dnsutils"
+ else
+-    echo "Error: Please use Ubuntu 20.04 or Ubuntu 18.04."
++    echo "Error: Please use Ubuntu 22.04 or Ubuntu 20.04 or Ubuntu 18.04."
+     exit 1
+ fi

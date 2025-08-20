@@ -1,9 +1,9 @@
 #!/bin/bash
 ################################################################################
 #
-# The following script should work if you have petalinux 2022.1 and Vivado
-# 2022.1 in the path.  A few very common utilities are also used.  This will
-# build PYNQ v3.0 for U96 v1 or v2
+# The following script should work if you have petalinux 2022.2 and Vivado
+# 2022.2 in the path.  A few very common utilities are also used.  This will
+# build PYNQ v3.0.1 for U96 v1 or v2
 #
 # Adjust file names and paths of shell variables if needed.
 #
@@ -21,7 +21,18 @@ else
 	echo "   2 -> build Ultra96v2 PYNQ"
 	exit -1
 fi
-	
+
+if ! sudo arch-test | fgrep armhf
+then
+	##################################
+	# Prepare environment            #
+	##################################
+	sudo apt-get remove -y qemu qemu-user-static
+	sudo apt-get install -y qemu qemu-user-static
+	sudo update-binfmts --enable qemu-armhf
+	sudo arch-test
+fi
+
 ##################################
 # Various path and file settings #
 ##################################
@@ -34,6 +45,7 @@ SD_IMAGE_FILE="$START_DIR/$BOARD_TYPE-3.0.1.img"
 PYNQ_IMAGE_FILE="$PYNQ_GIT_LOCAL_PATH/sdbuild/output/Ultra96-3.0.1.img"
 PYNQ_GIT_TAG=v3.0.1
 PYNQ_GIT_REPO_URL=https://github.com/Xilinx/PYNQ
+PYNQ_GIT_PATCH=PYNQ-git_c2024.2.patch
 ULTRA96_BOARDDIR=$START_DIR
 SPEC_DIR=specs
 SPEC_NAME=Ultra96.spec
@@ -96,6 +108,9 @@ fi
 if [ -d "$PYNQ_GIT_LOCAL_PATH/boards/Pynq-Z1" ]; then
 	echo "Status: Removing boards to speed up build time and eliminate needing hdmi license"
 	cd $PYNQ_GIT_LOCAL_PATH
+	if [ -f "../$PYNQ_GIT_PATCH" ]; then
+		git apply ../$PYNQ_GIT_PATCH
+	fi
 	echo "" > build.sh
 	# The changes must be committed because PYNQ clones local when it builds
 	git commit -am 'remove boards'

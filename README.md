@@ -21,21 +21,21 @@ This repository contains source files and instructions for building PYNQ to run 
 Building PYNQ for Ultra96 can take a while.  Plan accordingly!
 
 **Required tools:**
-* Ubuntu 18.04 or 20.04 LTS 64-bit host PC 
+* Ubuntu 18.04, 20.04 or 22.04 LTS 64-bit host PC
 * Passwordless SUDO privilege for the building user
 * At least 160GB of free hard disk space if you do not have the Xilinx tools installed yet
 * Roughly 80GB of free hard drive space if you have the Xilinx tools installed
 * You may be able to work with less free hard drive space, YMMV
 * At least 8GB of RAM (more is better)
-* Xilinx Petalinux and Vitis or Vivado v2022.1 tools
+* Xilinx Petalinux and Vitis or Vivado v2024.2 tools
 * Read Xilinx UG1144 for Petalinux host PC setup requirements
 * [Create a Xilinx account](https://www.xilinx.com/registration/create-account.html) to obtain and license the tools
 
 ### Step 1: Setup the tools
-Make sure you 'source' the settings64.sh (Vivado) and settings.sh (PetaLinux) scripts to add them to your path 
+Make sure you 'source' the settings64.sh (Vivado) and settings.sh (PetaLinux) scripts to add them to your path
 
 ### Step 2: One time PYNQ tools setup
-* Clone PYNQ from https://github.com/Xilinx/PYNQ and checkout branch: image_v3.0
+* Clone PYNQ from https://github.com/Xilinx/PYNQ and checkout branch: image_v3.0.1
 * cd into the clone and proper branch, then execute "./sdbuild/scripts/setup_host.sh"
 * Install any requested additonal Debian apt packages that setup_host.sh asks for
 * Once setup_host.sh is successful, reboot and re-login
